@@ -71,10 +71,10 @@
         </div>
 
         <div class="step">
-            <h3>2. Equivalencies:</h3>
+            <h3>2. Equivalences:</h3>
             <div class="pauta">ALWAYS PLACE THE LARGER UNIT ON THE LEFT WITH A VALUE OF 1</div>
             <div id="contenedor-p2"></div>
-            <button class="btn-mag" style="width:100%;" onclick="checkPaso2()">Check Equivalencies</button>
+            <button class="btn-mag" style="width:100%;" onclick="checkPaso2()">Check Equivalences</button>
             <div id="f2" class="feedback"></div>
         </div>
 
@@ -105,4 +105,169 @@
     let data = { p2_sol:[], p3_sol:[], int2:3, int3:3, final_val:0, lastFocus:null, cant:0, ori:'', des:'' };
 
     function insertarExpo(exp) { if(data.lastFocus) { data.lastFocus.value += exp; data.lastFocus.focus(); } }
-    document.addEventListener('focusin', (e) => { if(e.target.classList.contains('in-unit')) data.lastFocus = e.
+    document.addEventListener('focusin', (e) => { if(e.target.classList.contains('in-unit')) data.lastFocus = e.target; });
+
+    function iniciar(tipo) {
+        document.getElementById('selector-inicial').style.display='none';
+        document.getElementById('juego').style.display='block';
+        
+        const teclado = document.getElementById('expo-teclado');
+        const btn2 = document.getElementById('btn-expo-2');
+        const btn3 = document.getElementById('btn-expo-3');
+
+        if(tipo === 'mixto' || tipo === 'volumen' || tipo === 'area') {
+            teclado.style.display='flex';
+            if(tipo === 'area') {
+                btn2.style.display = 'inline-block';
+                btn3.style.display = 'none';
+            } else { 
+                btn2.style.display = 'none';
+                btn3.style.display = 'inline-block';
+            }
+        }
+
+        data.cant = Math.floor(Math.random()*89)+11;
+        let pasos = [];
+
+        if(tipo === 'mixto') {
+            const vToC = Math.random() > 0.5;
+            data.ori = vToC ? ESCALAS.volumen.u[Math.floor(Math.random()*7)] : ESCALAS.capacidad.u[Math.floor(Math.random()*7)];
+            data.des = vToC ? ESCALAS.capacidad.u[Math.floor(Math.random()*7)] : ESCALAS.volumen.u[Math.floor(Math.random()*7)];
+
+            if (!vToC) { 
+                let u = data.ori; let d = data.des;
+                let grande = ['km³','hm³','dam³','m³'].includes(d);
+                if (u === 'kL') {
+                    pasos.push({v1:1, u1:'m³', v2:1, u2:'kL'});
+                    if (d !== 'm³') pasos.push(getEquiv('m³', d, 'volumen'));
+                } else if (u === 'L') {
+                    pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
+                    if (d !== 'dm³') pasos.push(getEquiv('dm³', d, 'volumen'));
+                } else if (u === 'mL') {
+                    pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
+                    if (d !== 'cm³') pasos.push(getEquiv('cm³', d, 'volumen'));
+                } else if (u === 'hL' || u === 'daL') {
+                    if (grande) {
+                        pasos.push(getEquiv(u, 'kL', 'capacidad'));
+                        pasos.push({v1:1, u1:'m³', v2:1, u2:'kL'});
+                        if (d !== 'm³') pasos.push(getEquiv('m³', d, 'volumen'));
+                    } else {
+                        pasos.push(getEquiv(u, 'L', 'capacidad'));
+                        pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
+                        if (d !== 'dm³') pasos.push(getEquiv('dm³', d, 'volumen'));
+                    }
+                } else if (u === 'dL' || u === 'cL') {
+                    if (d === 'cm³' || d === 'mm³') {
+                        pasos.push(getEquiv(u, 'mL', 'capacidad'));
+                        pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
+                        if (d !== 'cm³') pasos.push(getEquiv('cm³', d, 'volumen'));
+                    } else {
+                        pasos.push(getEquiv(u, 'L', 'capacidad'));
+                        pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
+                        if (d !== 'dm³') pasos.push(getEquiv('dm³', d, 'volumen'));
+                    }
+                }
+            } else { 
+                let u = data.ori; let d = data.des;
+                if (u === 'km³' || u === 'hm³' || u === 'dam³' || u === 'm³') {
+                    if (u !== 'm³') pasos.push(getEquiv(u, 'm³', 'volumen'));
+                    pasos.push({v1:1, u1:'m³', v2:1, u2:'kL'});
+                    if (d !== 'kL') pasos.push(getEquiv('kL', d, 'capacidad'));
+                } else if (u === 'dm³') {
+                    pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
+                    if (d !== 'L') pasos.push(getEquiv('L', d, 'capacidad'));
+                } else if (u === 'cm³' || u === 'mm³') {
+                    if (u === 'mm³') pasos.push(getEquiv('cm³', 'mm³', 'volumen'));
+                    pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
+                    if (d !== 'mL') pasos.push(getEquiv('mL', d, 'capacidad'));
+                }
+            }
+        } else {
+            const e = ESCALAS[tipo];
+            let i1 = Math.floor(Math.random()*7), i2 = (i1+3)%7;
+            data.ori = e.u[i1]; data.des = e.u[i2];
+            pasos = [getEquiv(data.ori, data.des, tipo)];
+        }
+        document.getElementById('reto-txt').innerText = `CHALLENGE: ${data.cant} ${data.ori} to ${data.des}`;
+        setupJuego(pasos);
+    }
+
+    function getEquiv(uA, uB, escala) {
+        const e = ESCALAS[escala];
+        const iA = e.u.indexOf(uA), iB = e.u.indexOf(uB);
+        const mayor = iA < iB ? uA : uB, menor = iA < iB ? uB : uA;
+        return { v1:1, u1:mayor, v2:Math.pow(e.b, Math.abs(iA-iB)), u2:menor };
+    }
+
+    function setupJuego(pasos) {
+        data.p2_sol = pasos;
+        const c2 = document.getElementById('contenedor-p2'); c2.innerHTML = '';
+        data.p2_sol.forEach((p, i) => {
+            c2.innerHTML += `<div class="row"><input id="p2v1_${i}"> <input id="p2u1_${i}" class="in-unit"> <span>=</span> <input id="p2v2_${i}"> <input id="p2u2_${i}" class="in-unit"></div>`;
+        });
+        actualizarP3Sol();
+    }
+
+    function actualizarP3Sol() {
+        let cur = data.ori;
+        data.p3_sol = data.p2_sol.map(eq => {
+            let f = (eq.u1 === cur) ? {nv:eq.v2, nu:eq.u2, dv:eq.v1, du:eq.u1} : {nv:eq.v1, nu:eq.u1, dv:eq.v2, du:eq.u2};
+            cur = f.nu; return f;
+        });
+        data.final_val = data.cant;
+        data.p3_sol.forEach(f => data.final_val = (data.final_val * f.nv) / f.dv);
+    }
+
+    function checkPaso2() {
+        let ok = data.p2_sol.every((s, i) => {
+            let v1 = document.getElementById(`p2v1_${i}`).value, u1 = document.getElementById(`p2u1_${i}`).value;
+            let v2 = document.getElementById(`p2v2_${i}`).value, u2 = document.getElementById(`p2u2_${i}`).value;
+            return (v1 == s.v1 && u1 == s.u1 && v2 == s.v2 && u2 == s.u2) || (v1 == s.v2 && u1 == s.u2 && v2 == s.v1 && u2 == s.u1);
+        });
+        const f = document.getElementById('f2'); f.style.display='block';
+        if(ok) { f.innerText="✓ Correct!"; f.className="feedback success"; activarPaso3(); }
+        else { data.int2--; if(data.int2 <= 0) { aplicarSolP2(); activarPaso3(); } else { f.innerText=`× Wrong. ${data.int2} attempts left.`; f.className="feedback error"; } }
+    }
+
+    function activarPaso3() {
+        document.getElementById('step3-area').style.opacity="1"; document.getElementById('step3-area').style.pointerEvents="auto";
+        let h = `<input id="p3_ini_val"> <input id="p3_ini_unit" class="in-unit">`;
+        data.p3_sol.forEach((s, i) => {
+            h += ` <span style="font-size:24px;">·</span> 
+                  <div class="fraction">
+                    <div class="frac-row"><input id="p3nv_${i}"> <input id="p3nu_${i}" class="in-unit"></div>
+                    <hr class="frac-line">
+                    <div class="frac-row"><input id="p3dv_${i}"> <input id="p3du_${i}" class="in-unit"></div>
+                  </div>`;
+        });
+        h += ` <span>=</span> <input id="p3res"> <input id="p3_fin_unit" class="in-unit">`;
+        document.getElementById('contenedor-p3').innerHTML = h;
+    }
+
+    function checkPaso3() {
+        let res = parseFloat(document.getElementById('p3res').value);
+        let diff = Math.abs(res - data.final_val);
+        const f = document.getElementById('f3'); f.style.display='block';
+        if(diff < 1e-10 || (data.final_val !== 0 && diff/Math.abs(data.final_val) < 1e-7)) { f.innerText="✓ Excellent!"; f.className="feedback success"; }
+        else { data.int3--; if(data.int3 <= 0) aplicarSolP3(); else { f.innerText=`× Review your calculations. ${data.int3} attempts left.`; f.className="feedback error"; } }
+    }
+
+    function aplicarSolP2() {
+        data.p2_sol.forEach((s, i) => {
+            document.getElementById(`p2v1_${i}`).value = s.v1; document.getElementById(`p2u1_${i}`).value = s.u1;
+            document.getElementById(`p2v2_${i}`).value = s.v2; document.getElementById(`p2u2_${i}`).value = s.u2;
+        });
+    }
+
+    function aplicarSolP3() {
+        document.getElementById('p3_ini_val').value = data.cant; document.getElementById('p3_ini_unit').value = data.ori;
+        document.getElementById('p3_fin_unit').value = data.des;
+        data.p3_sol.forEach((s, i) => {
+            document.getElementById(`p3nv_${i}`).value = s.nv; document.getElementById(`p3nu_${i}`).value = s.nu;
+            document.getElementById(`p3dv_${i}`).value = s.dv; document.getElementById(`p3du_${i}`).value = s.du;
+        });
+        document.getElementById('p3res').value = data.final_val;
+    }
+</script>
+</body>
+</html>
