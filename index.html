@@ -2,205 +2,160 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Conversion Factors Simulator - Strict Logic</title>
+    <title>Unit Conversion with Conversion Factors 2 - Physics - EAG1964</title>
     <style>
         :root { --blue: #2563eb; --green: #16a34a; --red: #dc2626; --bg: #f8fafc; }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; margin: 0; min-height: 100vh; align-items: center; overflow-y: auto; padding: 20px; }
-        .card { background: white; padding: 1.5rem 2rem; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 98%; max-width: 1450px; box-sizing: border-box; }
-        h1 { text-align: center; color: var(--blue); margin-bottom: 1rem; font-size: 2rem; }
-        h2 { text-align: center; color: #1e293b; margin: 0.5rem 0; font-size: 1.8rem; }
-        h3 { margin: 0 0 0.5rem 0; color: var(--blue); font-size: 1.2rem; }
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
-        button { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 1rem; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; margin: 0; min-height: 100vh; align-items: flex-start; padding: 10px; box-sizing: border-box; }
+        .card { background: white; padding: 1rem 1.5rem; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 1400px; }
+        h1 { text-align: center; color: var(--blue); margin: 0 0 0.5rem 0; font-size: 1.5rem; }
+        h2 { text-align: center; color: #1e293b; margin: 0.2rem 0; font-size: 1.3rem; }
+        h3 { margin: 0 0 0.3rem 0; color: var(--blue); font-size: 1.1rem; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px; }
+        button { padding: 8px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 0.9rem; }
         .btn-mag { background: #4f46e5; color: white; }
-        .btn-mixto { background: #db2777; color: white; }
-        .expo-bar { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 15px; background: #eff6ff; padding: 10px; border-radius: 8px; border: 1px dashed var(--blue); }
-        .btn-expo { background: #334155; color: white; width: 40px; height: 40px; font-size: 1.2rem; }
-        .step { margin-top: 1rem; padding: 1.2rem; border: 1px solid #e2e8f0; border-radius: 0.8rem; border-left: 5px solid var(--blue); }
-        .row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 15px 0; flex-wrap: nowrap; }
-        input { padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; width: 115px; font-weight: bold; font-size: 1.1rem; }
+        .btn-tiempo { background: #0891b2; color: white; }
+        .btn-densidad { background: #059669; color: white; }
+        .btn-rapidez { background: #d97706; color: white; }
+        .btn-energia { background: #8b5cf6; color: white; }
+        .expo-bar { display: none; justify-content: center; align-items: center; gap: 10px; margin-bottom: 10px; background: #eff6ff; padding: 5px; border-radius: 8px; border: 1px dashed var(--blue); }
+        .btn-expo { background: #334155; color: white; width: 35px; height: 35px; font-size: 1.1rem; }
+        .step { margin-top: 0.5rem; padding: 0.8rem; border: 1px solid #e2e8f0; border-radius: 0.8rem; border-left: 5px solid var(--blue); }
+        .row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; flex-wrap: nowrap; }
+        input { padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; width: 110px; font-weight: bold; font-size: 1rem; }
         .in-unit { background: #fffcf0; width: 95px; }
-        .fraction { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .frac-row { display: flex; align-items: center; gap: 5px; justify-content: center; width: 100%; }
-        .frac-line { width: 230px; height: 2px; background: #334155; margin: 4px 0; border: none; }
-        .feedback { padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; margin-top: 10px; display: none; }
+        .fraction { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .frac-row { display: flex; align-items: center; gap: 4px; justify-content: center; width: 100%; }
+        .frac-line { width: 200px; height: 2px; background: #334155; margin: 2px 0; border: none; }
+        .feedback { padding: 6px; border-radius: 6px; text-align: center; font-weight: bold; margin-top: 5px; font-size: 0.9rem; display: none; }
         .error { background: #fee2e2; color: var(--red); }
         .success { background: #dcfce7; color: var(--green); }
-        .aviso { color: var(--red); font-weight: bold; text-align: center; margin-bottom: 10px; }
-        .pauta { background: #fffec7; color: #92400e; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 10px; font-weight: bold; border: 1px solid #ffd700; }
+        .pauta { background: #fffec7; color: #92400e; padding: 5px; border-radius: 6px; text-align: center; margin-bottom: 5px; font-size: 0.85rem; font-weight: bold; border: 1px solid #ffd700; }
+        .desafio-msg { background: #e0f2fe; color: #075985; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 10px; border: 1px solid #7dd3fc; display: none; font-weight: bold; font-size: 0.9rem; line-height: 1.4; }
         
-        .licencia-bloque { 
-            margin-top: 30px;
-            background: #f1f5f9; 
-            color: #475569; 
-            font-size: 13px; 
-            text-align: center; 
-            border-radius: 8px;
-            padding: 15px;
-            line-height: 1.6;
-            font-family: sans-serif;
-            border: 1px solid #e2e8f0;
-        }
+        .licencia-bloque { margin-top: 15px; background: #f1f5f9; color: #475569; font-size: 11px; text-align: center; border-radius: 8px; padding: 10px; border: 1px solid #e2e8f0; }
         .licencia-bloque a { color: #2563eb; text-decoration: none; font-weight: bold; }
-        .licencia-bloque a:hover { text-decoration: underline; }
-        .badge-container { margin-bottom: 12px; display: block; text-align: center; }
+        .badge-container { margin-bottom: 8px; display: block; text-align: center; }
     </style>
 </head>
 <body>
 
 <div class="card">
     <div id="selector-inicial">
-        <h1>Unit conversion using conversion factors</h1>
+        <h1>Unit Conversion Simulator (Factors)</h1>
         <div class="menu-grid">
-            <button class="btn-mag" onclick="iniciar('longitud')">Length</button>
-            <button class="btn-mag" onclick="iniciar('masa')">Mass</button>
-            <button class="btn-mag" onclick="iniciar('capacidad')">Capacity</button>
-            <button class="btn-mag" onclick="iniciar('area')">Area</button>
-            <button class="btn-mag" onclick="iniciar('volumen')">Volume</button>
-            <button class="btn-mixto" onclick="iniciar('mixto')">Volume ↔ Capacity</button>
+            <button class="btn-tiempo" onclick="iniciar('tiempo')">Time (d, h, min, s)</button>
+            <button class="btn-densidad" onclick="iniciar('densidad')">Density (kg/m³, g/cm³, g/mL)</button>
+            <button class="btn-rapidez" onclick="iniciar('rapidez')">Speed (m/s ↔ km/h)</button>
+            <button class="btn-energia" onclick="iniciar('energia')">Energy (J, kJ, cal, kcal)</button>
         </div>
     </div>
 
     <div id="juego" style="display:none;">
         <h2 id="reto-txt"></h2>
+        <div class="desafio-msg" id="msg-desafio">
+            💡 <strong>Know a shortcut?</strong><br>
+            You can solve this challenge via the "long way" (using 3 rows) or, if you know the direct relation between kcal and kJ, you can use just the first row!
+        </div>
         
-        <div class="aviso">IMPORTANT: USE A DOT (.) FOR DECIMALS, NOT A COMMA (,)</div>
-
-        <div class="expo-bar" id="expo-teclado" style="display:none;">
-            <button id="btn-expo-2" class="btn-expo" onclick="insertarExpo('²')">²</button>
-            <button id="btn-expo-3" class="btn-expo" onclick="insertarExpo('³')">³</button>
+        <div class="expo-bar" id="expo-teclado">
+            <button class="btn-expo" onclick="insertarExpo('³')">³</button>
         </div>
 
         <div class="step">
-            <h3>2. Equivalences:</h3>
-            <div class="pauta">ALWAYS PLACE THE LARGER UNIT ON THE LEFT WITH A VALUE OF 1</div>
+            <h3>1. Necessary Equivalencies:</h3>
+            <div class="pauta">ALWAYS PLACE THE LARGER UNIT ON THE LEFT WITH VALUE 1</div>
             <div id="contenedor-p2"></div>
-            <button class="btn-mag" style="width:100%;" onclick="checkPaso2()">Check Equivalences</button>
+            <button class="btn-mag" style="width:100%;" onclick="checkPaso2()">Check Equivalencies</button>
             <div id="f2" class="feedback"></div>
         </div>
 
         <div id="step3-area" class="step" style="opacity:0.1; pointer-events:none;">
-            <h3>3. Final calculation:</h3>
-            <div class="row" id="contenedor-p3"></div>
-            <button class="btn-mag" style="width:100%; margin-top:15px;" onclick="checkPaso3()">Check Result</button>
+            <h3>2. Conversion Factors:</h3>
+            <div class="row" id="contenedor-p3" style="overflow-x: auto;"></div>
+            <button class="btn-mag" style="width:100%; margin-top:10px;" onclick="checkPaso3()">Check Result</button>
             <div id="f3" class="feedback"></div>
         </div>
-        <button onclick="location.reload()" style="width:100%; margin-top:15px; background:#64748b; color:white;">Reset</button>
+        <button onclick="location.reload()" style="width:100%; margin-top:10px; background:#64748b; color:white; padding:6px;">Restart</button>
     </div>
 
     <div class="licencia-bloque">
-    <div class="badge-container">
-        <img src="https://visitor-badge.laobi.icu/badge?page_id=EAG1964.phychem.lab&left_text=Visitors&left_color=gray&right_color=blue" alt="Visitors">
+        <div class="badge-container">
+            <img src="https://visitor-badge.laobi.icu/badge?page_id=EAG1964.phychem.lab&left_text=Visitors&left_color=gray&right_color=blue" alt="Visitors">
+        </div>
+        Author: <strong>EAG1964</strong> | 2026 | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">CC BY-NC-SA 4.0 License</a>
     </div>
-
-    Author: <strong>EAG1964</strong> | 2026<br>
-    This work is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>
 </div>
 
 <script>
-    const ESCALAS = {
-        longitud: { u:['km','hm','dam','m','dm','cm','mm'], b:10 },
-        masa: { u:['kg','hg','dag','g','dg','cg','mg'], b:10 },
-        capacidad: { u:['kL','hL','daL','L','dL','cL','mL'], b:10 },
-        area: { u:['km²','hm²','dam²','m²','dm²','cm²','mm²'], b:100 },
-        volumen: { u:['km³','hm³','dam³','m³','dm³','cm³','mm³'], b:1000 }
-    };
+    let data = { p2_sol:[], p3_sol:[], int2:3, int3:3, final_val:0, cant:0, ori:'', des:'', lastFocus:null };
 
-    let data = { p2_sol:[], p3_sol:[], int2:3, int3:3, final_val:0, lastFocus:null, cant:0, ori:'', des:'' };
+    function insertarExpo(exp) { 
+        if(data.lastFocus) { 
+            const start = data.lastFocus.selectionStart;
+            const end = data.lastFocus.selectionEnd;
+            const text = data.lastFocus.value;
+            data.lastFocus.value = text.slice(0, start) + exp + text.slice(end);
+            data.lastFocus.focus();
+        } 
+    }
 
-    function insertarExpo(exp) { if(data.lastFocus) { data.lastFocus.value += exp; data.lastFocus.focus(); } }
-    document.addEventListener('focusin', (e) => { if(e.target.classList.contains('in-unit')) data.lastFocus = e.target; });
+    document.addEventListener('focusin', (e) => { 
+        if(e.target.classList.contains('in-unit')) data.lastFocus = e.target; 
+    });
 
     function iniciar(tipo) {
         document.getElementById('selector-inicial').style.display='none';
         document.getElementById('juego').style.display='block';
-        
-        const teclado = document.getElementById('expo-teclado');
-        const btn2 = document.getElementById('btn-expo-2');
-        const btn3 = document.getElementById('btn-expo-3');
+        document.getElementById('expo-teclado').style.display = (tipo === 'densidad') ? 'flex' : 'none';
+        document.getElementById('msg-desafio').style.display = 'none';
 
-        if(tipo === 'mixto' || tipo === 'volumen' || tipo === 'area') {
-            teclado.style.display='flex';
-            if(tipo === 'area') {
-                btn2.style.display = 'inline-block';
-                btn3.style.display = 'none';
-            } else { 
-                btn2.style.display = 'none';
-                btn3.style.display = 'inline-block';
-            }
-        }
-
-        data.cant = Math.floor(Math.random()*89)+11;
+        data.cant = Math.floor(Math.random()*90)+10;
         let pasos = [];
 
-        if(tipo === 'mixto') {
-            const vToC = Math.random() > 0.5;
-            data.ori = vToC ? ESCALAS.volumen.u[Math.floor(Math.random()*7)] : ESCALAS.capacidad.u[Math.floor(Math.random()*7)];
-            data.des = vToC ? ESCALAS.capacidad.u[Math.floor(Math.random()*7)] : ESCALAS.volumen.u[Math.floor(Math.random()*7)];
-
-            if (!vToC) { 
-                let u = data.ori; let d = data.des;
-                let grande = ['km³','hm³','dam³','m³'].includes(d);
-                if (u === 'kL') {
-                    pasos.push({v1:1, u1:'m³', v2:1, u2:'kL'});
-                    if (d !== 'm³') pasos.push(getEquiv('m³', d, 'volumen'));
-                } else if (u === 'L') {
-                    pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
-                    if (d !== 'dm³') pasos.push(getEquiv('dm³', d, 'volumen'));
-                } else if (u === 'mL') {
-                    pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
-                    if (d !== 'cm³') pasos.push(getEquiv('cm³', d, 'volumen'));
-                } else if (u === 'hL' || u === 'daL') {
-                    if (grande) {
-                        pasos.push(getEquiv(u, 'kL', 'capacidad'));
-                        pasos.push({v1:1, u1:'m³', v2:1, u2:'kL'});
-                        if (d !== 'm³') pasos.push(getEquiv('m³', d, 'volumen'));
-                    } else {
-                        pasos.push(getEquiv(u, 'L', 'capacidad'));
-                        pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
-                        if (d !== 'dm³') pasos.push(getEquiv('dm³', d, 'volumen'));
-                    }
-                } else if (u === 'dL' || u === 'cL') {
-                    if (d === 'cm³' || d === 'mm³') {
-                        pasos.push(getEquiv(u, 'mL', 'capacidad'));
-                        pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
-                        if (d !== 'cm³') pasos.push(getEquiv('cm³', d, 'volumen'));
-                    } else {
-                        pasos.push(getEquiv(u, 'L', 'capacidad'));
-                        pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
-                        if (d !== 'dm³') pasos.push(getEquiv('dm³', d, 'volumen'));
-                    }
-                }
-            } else { 
-                let u = data.ori; let d = data.des;
-                if (u === 'km³' || u === 'hm³' || u === 'dam³' || u === 'm³') {
-                    if (u !== 'm³') pasos.push(getEquiv(u, 'm³', 'volumen'));
-                    pasos.push({v1:1, u1:'m³', v2:1, u2:'kL'});
-                    if (d !== 'kL') pasos.push(getEquiv('kL', d, 'capacidad'));
-                } else if (u === 'dm³') {
-                    pasos.push({v1:1, u1:'dm³', v2:1, u2:'L'});
-                    if (d !== 'L') pasos.push(getEquiv('L', d, 'capacidad'));
-                } else if (u === 'cm³' || u === 'mm³') {
-                    if (u === 'mm³') pasos.push(getEquiv('cm³', 'mm³', 'volumen'));
-                    pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
-                    if (d !== 'mL') pasos.push(getEquiv('mL', d, 'capacidad'));
-                }
+        if(tipo === 'tiempo') {
+            const unidades = ['d','h','min','s'];
+            const u_db = [{u1:'d',v1:1,u2:'h',v2:24},{u1:'h',v1:1,u2:'min',v2:60},{u1:'min',v1:1,u2:'s',v2:60}];
+            let i1 = Math.floor(Math.random()*2), i2 = i1 + Math.floor(Math.random()*2) + 1;
+            data.ori = unidades[i1]; data.des = unidades[i2];
+            for(let i=i1; i<i2; i++) pasos.push(u_db[i]);
+        } 
+        else if(tipo === 'densidad') {
+            const u = ['kg/m³', 'g/cm³', 'g/mL'];
+            data.ori = u[Math.floor(Math.random()*3)];
+            do { data.des = u[Math.floor(Math.random()*3)]; } while(data.ori === data.des);
+            if ((data.ori === 'kg/m³' && data.des === 'g/cm³') || (data.ori === 'g/cm³' && data.des === 'kg/m³')) {
+                pasos.push({v1:1, u1:'kg', v2:1000, u2:'g'});
+                pasos.push({v1:1, u1:'m³', v2:1000000, u2:'cm³'});
+            } else if ((data.ori === 'kg/m³' && data.des === 'g/mL') || (data.ori === 'g/mL' && data.des === 'kg/m³')) {
+                pasos = [{v1:1, u1:'kg', v2:1000, u2:'g'}, {v1:1, u1:'m³', v2:1000000, u2:'cm³'}, {v1:1, u1:'cm³', v2:1, u2:'mL'}];
+            } else if ((data.ori === 'g/cm³' && data.des === 'g/mL') || (data.ori === 'g/mL' && data.des === 'g/cm³')) {
+                pasos.push({v1:1, u1:'cm³', v2:1, u2:'mL'});
             }
-        } else {
-            const e = ESCALAS[tipo];
-            let i1 = Math.floor(Math.random()*7), i2 = (i1+3)%7;
-            data.ori = e.u[i1]; data.des = e.u[i2];
-            pasos = [getEquiv(data.ori, data.des, tipo)];
         }
+        else if(tipo === 'rapidez') {
+            const toMS = Math.random() > 0.5;
+            data.ori = toMS ? 'km/h' : 'm/s';
+            data.des = toMS ? 'm/s' : 'km/h';
+            pasos.push({v1:1, u1:'km', v2:1000, u2:'m'});
+            pasos.push({v1:1, u1:'h', v2:3600, u2:'s'});
+        }
+        else if(tipo === 'energia') {
+            const units = ['kJ', 'J', 'cal', 'kcal'];
+            const links = [{v1:1,u1:'kJ',v2:1000,u2:'J'}, {v1:1,u1:'cal',v2:4.18,u2:'J'}, {v1:1,u1:'kcal',v2:1000,u2:'cal'}];
+            let i1 = Math.floor(Math.random()*4), i2;
+            do { i2 = Math.floor(Math.random()*4); } while(i1 === i2);
+            data.ori = units[i1]; data.des = units[i2];
+            
+            if((data.ori === 'kcal' && data.des === 'kJ') || (data.ori === 'kJ' && data.des === 'kcal')) {
+                document.getElementById('msg-desafio').style.display = 'block';
+            }
+
+            if (i1 < i2) { for(let i=i1; i<i2; i++) pasos.push(links[i]); } 
+            else { for(let i=i1-1; i>=i2; i--) pasos.push(links[i]); }
+        }
+
         document.getElementById('reto-txt').innerText = `CHALLENGE: ${data.cant} ${data.ori} to ${data.des}`;
         setupJuego(pasos);
-    }
-
-    function getEquiv(uA, uB, escala) {
-        const e = ESCALAS[escala];
-        const iA = e.u.indexOf(uA), iB = e.u.indexOf(uB);
-        const mayor = iA < iB ? uA : uB, menor = iA < iB ? uB : uA;
-        return { v1:1, u1:mayor, v2:Math.pow(e.b, Math.abs(iA-iB)), u2:menor };
     }
 
     function setupJuego(pasos) {
@@ -213,64 +168,108 @@
     }
 
     function actualizarP3Sol() {
-        let cur = data.ori;
-        data.p3_sol = data.p2_sol.map(eq => {
-            let f = (eq.u1 === cur) ? {nv:eq.v2, nu:eq.u2, dv:eq.v1, du:eq.u1} : {nv:eq.v1, nu:eq.u1, dv:eq.v2, du:eq.u2};
-            cur = f.nu; return f;
-        });
         data.final_val = data.cant;
+        let parts = data.ori.split('/');
+        let cur_num = parts[0], cur_den = parts[1] || "";
+        data.p3_sol = data.p2_sol.map(eq => {
+            let f;
+            if(eq.u1 === cur_num || eq.u2 === cur_num) {
+                if(eq.u1 === cur_num) f = {nv:eq.v2, nu:eq.u2, dv:eq.v1, du:eq.u1};
+                else f = {nv:eq.v1, nu:eq.u1, dv:eq.v2, du:eq.u2};
+                cur_num = f.nu;
+            } else {
+                if(eq.u1 === cur_den) f = {nv:eq.v1, nu:eq.u1, dv:eq.v2, du:eq.u2};
+                else f = {nv:eq.v2, nu:eq.u2, dv:eq.v1, du:eq.u1};
+                cur_den = f.nu;
+            }
+            return f;
+        });
         data.p3_sol.forEach(f => data.final_val = (data.final_val * f.nv) / f.dv);
     }
 
     function checkPaso2() {
-        let ok = data.p2_sol.every((s, i) => {
-            let v1 = document.getElementById(`p2v1_${i}`).value, u1 = document.getElementById(`p2u1_${i}`).value;
-            let v2 = document.getElementById(`p2v2_${i}`).value, u2 = document.getElementById(`p2u2_${i}`).value;
-            return (v1 == s.v1 && u1 == s.u1 && v2 == s.v2 && u2 == s.u2) || (v1 == s.v2 && u1 == s.u2 && v2 == s.v1 && u2 == s.u1);
+        let inputs = [];
+        for(let i=0; i<data.p2_sol.length; i++) {
+            let v1 = document.getElementById(`p2v1_${i}`).value.replace(',', '.').trim();
+            let u1 = document.getElementById(`p2u1_${i}`).value.trim();
+            let v2 = document.getElementById(`p2v2_${i}`).value.replace(',', '.').trim();
+            let u2 = document.getElementById(`p2u2_${i}`).value.trim();
+            if(v1 || u1 || v2 || u2) inputs.push({v1, u1, v2, u2});
+        }
+
+        let esDirectaValida = false;
+        if(inputs.length === 1 && ((data.ori==='kcal' && data.des==='kJ') || (data.ori==='kJ' && data.des==='kcal'))) {
+            let i = inputs[0];
+            if((i.v1=='1' && i.u1=='kcal' && i.v2=='4.18' && i.u2=='kJ') || 
+               (i.v1=='4.18' && i.u1=='kJ' && i.v2=='1' && i.u2=='kcal')) {
+                esDirectaValida = true;
+                data.p2_sol = [{v1:1, u1:'kcal', v2:4.18, u2:'kJ'}];
+                actualizarP3Sol();
+            }
+        }
+
+        let aciertos = 0;
+        let usadas = new Set();
+        inputs.forEach(inp => {
+            let idx = data.p2_sol.findIndex((s, j) => {
+                if (usadas.has(j)) return false;
+                let normal = (inp.v1 == s.v1 && inp.u1 == s.u1 && inp.v2 == s.v2 && inp.u2 == s.u2);
+                let inverso = (inp.v1 == s.v2 && inp.u1 == s.u2 && inp.v2 == s.v1 && inp.u2 == s.u1);
+                return normal || inverso;
+            });
+            if (idx !== -1) { aciertos++; usadas.add(idx); }
         });
-        const f = document.getElementById('f2'); f.style.display='block';
-        if(ok) { f.innerText="✓ Correct!"; f.className="feedback success"; activarPaso3(); }
-        else { data.int2--; if(data.int2 <= 0) { aplicarSolP2(); activarPaso3(); } else { f.innerText=`× Wrong. ${data.int2} attempts left.`; f.className="feedback error"; } }
+
+        const f = document.getElementById('f2'); f.style.display = 'block';
+        
+        if (esDirectaValida || aciertos === data.p2_sol.length) { 
+            f.innerText = "✓ Correct!"; f.className = "feedback success"; activarPaso3(); 
+            document.getElementById('msg-desafio').style.display = 'none';
+        } else { 
+            data.int2--; 
+            if (data.int2 <= 0) { aplicarSolP2(); activarPaso3(); } 
+            else { f.innerText = `× Incorrect. ${data.int2} attempts left.`; f.className = "feedback error"; } 
+        }
     }
 
     function activarPaso3() {
         document.getElementById('step3-area').style.opacity="1"; document.getElementById('step3-area').style.pointerEvents="auto";
-        let h = `<input id="p3_ini_val"> <input id="p3_ini_unit" class="in-unit">`;
+        let h = `<input id="p3_ini_val" value="${data.cant}" style="width:60px"> <input id="p3_ini_unit" class="in-unit" value="${data.ori}" style="width:70px">`;
         data.p3_sol.forEach((s, i) => {
-            h += ` <span style="font-size:24px;">·</span> 
+            h += ` <span style="font-size:18px;">·</span> 
                   <div class="fraction">
-                    <div class="frac-row"><input id="p3nv_${i}"> <input id="p3nu_${i}" class="in-unit"></div>
-                    <hr class="frac-line">
-                    <div class="frac-row"><input id="p3dv_${i}"> <input id="p3du_${i}" class="in-unit"></div>
+                    <div class="frac-row"><input id="p3nv_${i}" style="width:100px"> <input id="p3nu_${i}" class="in-unit" style="width:90px"></div>
+                    <hr class="frac-line" style="width:200px">
+                    <div class="frac-row"><input id="p3dv_${i}" style="width:60px"> <input id="p3du_${i}" class="in-unit" style="width:90px"></div>
                   </div>`;
         });
-        h += ` <span>=</span> <input id="p3res"> <input id="p3_fin_unit" class="in-unit">`;
+        h += ` <span>=</span> <input id="p3res" style="width:90px"> <input id="p3_fin_unit" class="in-unit" value="${data.des}" style="width:70px">`;
         document.getElementById('contenedor-p3').innerHTML = h;
     }
 
     function checkPaso3() {
-        let res = parseFloat(document.getElementById('p3res').value);
+        let res = parseFloat(document.getElementById('p3res').value.replace(',', '.'));
         let diff = Math.abs(res - data.final_val);
         const f = document.getElementById('f3'); f.style.display='block';
-        if(diff < 1e-10 || (data.final_val !== 0 && diff/Math.abs(data.final_val) < 1e-7)) { f.innerText="✓ Excellent!"; f.className="feedback success"; }
-        else { data.int3--; if(data.int3 <= 0) aplicarSolP3(); else { f.innerText=`× Review your calculations. ${data.int3} attempts left.`; f.className="feedback error"; } }
+        if(diff < 0.000001 || (data.final_val !== 0 && diff/Math.abs(data.final_val) < 0.005)) { f.innerText="✓ Excellent!"; f.className="feedback success"; }
+        else { data.int3--; if(data.int3 <= 0) aplicarSolP3(); else { f.innerText=`× Error. ${data.int3} attempts left.`; f.className="feedback error"; } }
     }
 
     function aplicarSolP2() {
         data.p2_sol.forEach((s, i) => {
-            document.getElementById(`p2v1_${i}`).value = s.v1; document.getElementById(`p2u1_${i}`).value = s.u1;
-            document.getElementById(`p2v2_${i}`).value = s.v2; document.getElementById(`p2u2_${i}`).value = s.u2;
+            if(document.getElementById(`p2v1_${i}`)) {
+                document.getElementById(`p2v1_${i}`).value = s.v1; document.getElementById(`p2u1_${i}`).value = s.u1;
+                document.getElementById(`p2v2_${i}`).value = s.v2; document.getElementById(`p2u2_${i}`).value = s.u2;
+            }
         });
     }
 
     function aplicarSolP3() {
-        document.getElementById('p3_ini_val').value = data.cant; document.getElementById('p3_ini_unit').value = data.ori;
-        document.getElementById('p3_fin_unit').value = data.des;
         data.p3_sol.forEach((s, i) => {
             document.getElementById(`p3nv_${i}`).value = s.nv; document.getElementById(`p3nu_${i}`).value = s.nu;
             document.getElementById(`p3dv_${i}`).value = s.dv; document.getElementById(`p3du_${i}`).value = s.du;
         });
-        document.getElementById('p3res').value = data.final_val;
+        document.getElementById('p3res').value = Number(data.final_val.toPrecision(6));
     }
 </script>
 </body>
